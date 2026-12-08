@@ -48,6 +48,7 @@ title: Cloud, DevOps & Infrastructure Architecture
   * **[NameNode High Availability (HA)](Hadoop/NameNode_HA.md)**: QJM(Quorum Journal Manager) 기반 이중화
   * **[Tez Job Slowness (Network RX Issue)](Hadoop/Tez_Job_Slowness_Network_RX.md)**: 네트워크 패킷 손실로 인한 성능 저하 디버깅
 * **[Hazelcast IMDG](Hazelcast/README.md)**: 인메모리 데이터 그리드 아키텍처 (IMDB vs IMDG)
+* **[모의 카나리 모니터링 (Synthetic Canary)](Synthetic_Canary_Monitoring.md)**: 가상 사용자 시나리오 기반 사전 장애 감지, AWS CloudWatch Synthetics 모의 실행(Dry Run) 및 카나리 배포·트래픽 미러링 비교
 * **[Edge Computing (엣지 컴퓨팅 아키텍처)](../ComputerScience/Architecture/Edge_Computing.md)**: 클라우드·포그·엣지 계층 구조, 경량 Kubernetes(K3s/KubeEdge), CDN Edge, Store-and-Forward 연동 설계
 
 ### 5. Linux Kernel & System Administration

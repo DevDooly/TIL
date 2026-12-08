@@ -1,6 +1,7 @@
 title: Infrastructure
 nav:
 - Overview: README.md
+- 모의 카나리 모니터링 (Synthetic Canary): Synthetic_Canary_Monitoring.md
 - Kubernetes
 - Docker
 - ArgoCD

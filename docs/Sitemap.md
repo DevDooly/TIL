@@ -137,6 +137,7 @@
 ## 📁 Infrastructure
 
 * [🏗️ Infrastructure & Cloud Native](Infrastructure/README.md)
+* [모의 카나리 (Synthetic Canary Monitoring)](Infrastructure/Synthetic_Canary_Monitoring.md)
     * **MessageBroker**
         * [Message Broker (메시지 브로커)](Infrastructure/MessageBroker/README.md)
         * [AMQP (Advanced Message Queuing Protocol)](Infrastructure/MessageBroker/AMQP.md)
