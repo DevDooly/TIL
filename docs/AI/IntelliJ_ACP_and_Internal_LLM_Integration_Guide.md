@@ -1,93 +1,76 @@
-# IntelliJ IDEA 플러그인과 AI CLI(Antigravity · 사내 DeepSeek API) 연동 가이드
+# IntelliJ IDEA Marketplace 무료 플러그인과 AI CLI(사내 DeepSeek · Antigravity) 연동 가이드
 
-IntelliJ IDEA 내부의 AI 채팅·코드 Diff 기능에 외부 AI CLI 에이전트를 합쳐 사용하려면 JetBrains가 지원하는 표준 프로토콜인 **ACP(Agent Client Protocol)** 설정 파일(`acp.json`)을 활용한다.
+JetBrains AI 유료 구독 없이 **IntelliJ IDEA Marketplace에서 제공하는 무료 플러그인**만으로 사내 Local LLM(DeepSeek 등 OpenAI·Anthropic 호환 API)이나 로컬 AI CLI 에이전트를 IDE에 통합해 사용하는 방법을 정리한다.
 
-다만 **공식 Antigravity CLI(`agy`)는 Google 계정 인증과 Google Cloud Code 엔드포인트를 통해 제공되는 모델만 호출하므로 사내 DeepSeek 같은 커스텀 API 키(BYOK)를 기본 지원하지 않는다.** 따라서 사내 Local LLM API를 써야 하는 업무 환경과 Google 공식 모델을 써도 되는 개인·외부 프로젝트 환경에 맞춰 연동 구성을 분리해야 한다.
-
----
-
-## 1. 환경별 연동 구조 비교
-
-```mermaid
-flowchart LR
-    subgraph IJ["IntelliJ IDEA"]
-        Chat["AI Chat 도구 창\n(ACP 호스트 + Visual Diff)"]
-        Plugin["Continue 플러그인\n(Tab 자동완성 + 인라인 편집)"]
-    end
-
-    subgraph Agents["로컬 CLI 에이전트 (stdio ACP)"]
-        OC["OpenCode / Claude Code\n(사내 DeepSeek 연결)"]
-        AGY["Antigravity CLI\n(agy acp --stdio)"]
-    end
-
-    subgraph Endpoints["LLM 엔드포인트"]
-        Internal[("사내 Local LLM / DeepSeek\n(또는 로컬 LiteLLM 다중 키 프록시)")]
-        Google[("Google Cloud Code\n(Gemini 등 공식 모델)")]
-    end
-
-    Chat -->|"~/.jetbrains/acp.json\n(업무용 사내 LLM)"| OC --> Internal
-    Chat -->|"~/.jetbrains/acp.json\n(외부 허용 프로젝트)"| AGY --> Google
-    Plugin -->|"~/.continue/config.yaml"| Internal
-```
-
-| 사용 목적 | 권장 구성 | 사내 DeepSeek API 지원 | IntelliJ 통합 방식 |
-| :--- | :--- | :---: | :--- |
-| **사내 DeepSeek API로 IntelliJ 에이전트 사용** | **IntelliJ ACP (`acp.json`) + OpenCode / Claude Code** | O | IntelliJ **AI Chat** 패널에 에이전트 직접 통합 및 Visual Diff 수락 |
-| **사내 DeepSeek API로 자동완성(Tab)·인라인 편집까지 사용** | **Continue 플러그인 + 사내 API (또는 로컬 LiteLLM 프록시)** | O | 전용 플러그인 사이드바, 코드 자동완성, 드래그 인라인 수정 |
-| **Antigravity CLI(`agy`)를 IntelliJ에 통합** | **IntelliJ ACP (`acp.json`) + `agy acp --stdio`** | X (Google 공식 모델 전용) | IntelliJ **AI Chat** 패널에 `agy` 직접 통합 |
-
-> [!WARNING]
-> 커뮤니티에 `free-antigravity-cli`처럼 로컬 프록시로 요청을 가로채 Antigravity CLI에 커스텀 API를 붙이는 비공식 래퍼도 존재한다. 다만 `agy` 업데이트 시 동작이 깨지거나 사내 보안 정책에 위배될 수 있으므로, 사내 DeepSeek API가 필수인 환경에서는 공식적으로 커스텀 엔드포인트를 지원하는 **OpenCode·Claude Code(ACP)** 또는 **Continue 플러그인** 조합이 안정적이다.
+먼저 확인할 제약이 하나 있다. **공식 Antigravity CLI(`agy`)는 Google 계정 인증과 Google Cloud Code 엔드포인트의 공식 모델만 호출하므로 사내 DeepSeek API 키(BYOK)를 직접 연결할 수 없다.** 따라서 사내 DeepSeek API를 IntelliJ 안에서 쓰려면 **`Claude Code [Beta]`, `Cline`, `Continue`, `ProxyAI`** 같은 무료 Marketplace 플러그인을 선택해야 하며, `agy` 연동은 외부 모델 사용이 허용된 프로젝트에서 컴패니언 플러그인으로 분리해 구성한다.
 
 ---
 
-## 2. 사내 DeepSeek API를 IntelliJ 플러그인에 연동하기
+## 1. JetBrains 유료 구독 없이 쓰는 Marketplace 플러그인 비교
 
-### 방법 A. IntelliJ ACP (`acp.json`)에 OpenCode · Claude Code 연결
+| 플러그인 (Marketplace 검색명) | 사내 DeepSeek API 지원 | 핵심 특징 및 추천 용도 |
+| :--- | :---: | :--- |
+| **`Claude Code [Beta]`** (Anthropic 공식) | O (로컬 CLI 경유) | 이미 사내 DeepSeek(또는 로컬 LiteLLM 프록시)가 연결된 `claude` CLI를 IntelliJ Diff 뷰어·열린 파일 컨텍스트와 그대로 연결 |
+| **`Cline`** (무료·오픈소스) | O (직접 연결) | 별도 CLI 없이 플러그인 UI에서 `OpenAI Compatible` 엔드포인트와 키만 입력해 자율 코딩 에이전트(파일 수정·터미널 실행) 사용 |
+| **`Continue`** / **`ProxyAI`** (무료·오픈소스) | O (직접 연결) | 에이전트 작업 외에 **에디터 코드 자동완성(Tab)**과 드래그 인라인 편집(`Ctrl+I`)까지 사내 DeepSeek으로 처리 |
+| **`Antigravity CLI Companion`** 등 | X (Google 공식 모델 전용) | IntelliJ 내장 터미널에서 실행한 `agy`에 현재 열린 파일·선택 영역 컨텍스트를 연결 |
 
-IntelliJ IDEA의 **AI Chat(AI Assistant)** 도구 창은 표준 입출력(`stdio`) 기반의 JSON-RPC 프로토콜인 **ACP**로 로컬 CLI 에이전트를 연결한다. 별도 플러그인을 새로 개발하지 않아도 터미널에서 쓰던 에이전트를 IDE 안으로 그대로 끌어들일 수 있다.
-
-#### 1) `acp.json` 설정 파일 열기
-
-1. IntelliJ 우측 **AI Chat** 도구 창을 연다.
-2. 우측 상단 메뉴(`...` 또는 에이전트 선택 드롭다운)에서 **Add Custom Agent**를 클릭한다.
-3. 전역 설정 파일이 자동으로 생성되거나 열린다.
-   * **Windows**: `%USERPROFILE%\.jetbrains\acp.json`
-   * **macOS / Linux**: `~/.jetbrains/acp.json`
-
-#### 2) 사내 DeepSeek API가 연결된 CLI 에이전트 등록
-**OpenCode**는 OpenAI 호환 사내 DeepSeek API와 `acp` 모드를 기본 지원한다. **Claude Code**는 이미 `%USERPROFILE%\.claude\settings.json`에 사내 DeepSeek API(또는 [로컬 LiteLLM 다중 키 프록시](Local_LLM_Multi_Key_Parallel_Execution_Guide.md))가 설정되어 있다면 ACP 어댑터(`@zed-industries/claude-code-acp`)를 통해 그대로 연결된다.
-
-```json
-{
-  "agent_servers": {
-    "opencode-deepseek": {
-      "command": "opencode",
-      "args": ["acp"],
-      "use_idea_mcp": true,
-      "use_custom_mcp": true
-    },
-    "claude-code-deepseek": {
-      "command": "npx",
-      "args": ["-y", "@zed-industries/claude-code-acp"],
-      "use_idea_mcp": true,
-      "use_custom_mcp": true
-    }
-  }
-}
-```
-
-* **`use_idea_mcp: true`**: 에이전트가 IntelliJ 내부 프로젝트 인덱스, 현재 열린 파일, 컴파일 오류(Problems) 정보를 MCP 도구로 함께 조회할 수 있게 허용한다.
-* 설정 저장 후 **IntelliJ를 재시작**하면 AI Chat 상단 드롭다운에서 `opencode-deepseek` 또는 `claude-code-deepseek`을 선택해 사용할 수 있다.
+> [!TIP]
+> 위 플러그인들은 모두 JetBrains AI Assistant 유료 플랜과 무관하게 **IntelliJ Community / Ultimate 모두에서 무료로 설치**해 사용할 수 있다.
 
 ---
 
-### 방법 B. 코드 자동완성(Tab)과 인라인 편집까지 통합 (`Continue` 플러그인)
+## 2. [추천 1] `Claude Code [Beta]` 플러그인 + 사내 DeepSeek 연결 CLI
 
-ACP 기반 채팅 에이전트에 더해 에디터 내부 **Tab 자동완성(Autocomplete)**과 선택 영역 인라인 수정(`Ctrl+I`)까지 사내 DeepSeek API로 처리하려면 IntelliJ 마켓플레이스에서 오픈소스 **Continue** 플러그인을 설치한다.
+이미 PC에 `claude` CLI가 설치되어 있고 사내 DeepSeek API(또는 [로컬 LiteLLM 다중 키 프록시](Local_LLM_Multi_Key_Parallel_Execution_Guide.md))를 연결해 쓰고 있다면 가장 손쉬운 방법이다. 터미널 텍스트 대신 **IntelliJ 네이티브 Diff 뷰어**로 변경 사항을 검토하고 수락할 수 있다.
 
-1. IntelliJ **Settings** → **Plugins** → Marketplace에서 `Continue` 검색 후 설치
-2. `%USERPROFILE%\.continue\config.yaml` (macOS/Linux: `~/.continue/config.yaml`) 작성
+### 설치 및 연동 절차
+
+1. **플러그인 설치**
+   * IntelliJ **Settings** (`Ctrl+Alt+S`) → **Plugins** → **Marketplace** 탭에서 **`Claude Code [Beta]`** 검색 후 설치 및 IDE 재시작
+2. **사내 DeepSeek 설정 확인 (`%USERPROFILE%\.claude\settings.json`)**
+   * 로컬 `claude` CLI가 사내 API(또는 로컬 LiteLLM 프록시)를 바라보도록 되어 있으면 플러그인도 같은 설정을 그대로 사용한다.
+   ```json
+   {
+     "env": {
+       "ANTHROPIC_BASE_URL": "http://localhost:4000",
+       "ANTHROPIC_API_KEY": "sk-local-litellm-proxy",
+       "API_TIMEOUT_MS": "600000"
+     },
+     "model": "company-deepseek"
+   }
+   ```
+
+3. **IntelliJ와 CLI 연결**
+   * 단축키(`Ctrl+Esc` / macOS `Cmd+Esc`)로 세션을 열거나, IntelliJ 하단 **Terminal** 탭에서 `claude`를 실행한 뒤 `/ide` 명령어를 입력해 현재 열려 있는 IntelliJ 창과 연결한다.
+   * 연결이 완료되면 에디터에서 드래그한 코드 영역과 컴파일 오류(Problems)가 자동으로 컨텍스트에 공유되며, 코드 수정 제안이 IntelliJ Diff 탭으로 열린다.
+
+---
+
+## 3. [추천 2] `Cline` 플러그인으로 사내 DeepSeek 직접 연결 (CLI 불필요)
+
+별도 CLI 도구나 터미널 연동 없이 **IntelliJ 사이드바 안에서 바로 자율 코딩 에이전트**를 쓰고 싶다면 **Cline**이 가장 간편하다.
+
+### 설치 및 설정 절차
+
+1. **Settings** → **Plugins** → **Marketplace**에서 **`Cline`** 검색 후 설치 및 재시작
+2. 우측 사이드바에서 **Cline** 패널을 열고 설정(⚙️) 클릭
+3. **API Provider** 항목에서 **`OpenAI Compatible`** 선택 후 아래 값 입력:
+   * **Base URL**: `http://사내-LLM-서버주소/v1` (다중 키 병렬 프록시 사용 시 `http://localhost:4000/v1`)
+   * **API Key**: 발급받은 사내 DeepSeek API 키
+   * **Model ID**: 사내 서버에 등록된 모델명 (예: `deepseek-chat`, `deepseek-reasoner`, `company-deepseek`)
+4. 저장 후 사이드바 채팅창에서 프로젝트 분석, 멀티 파일 수정, Gradle/Maven 테스트 실행을 바로 지시한다.
+
+---
+
+## 4. [추천 3] `Continue` / `ProxyAI`로 코드 자동완성(Tab)까지 통합
+
+자율 에이전트 외에 코딩 중 실시간 **Tab 자동완성(Autocomplete)**과 선택 영역 인라인 편집까지 사내 DeepSeek으로 쓰고 싶다면 **Continue** 또는 **ProxyAI**를 설치한다.
+
+### Continue 설정 예시 (`%USERPROFILE%\.continue\config.yaml`)
+
+1. **Settings** → **Plugins** → **Marketplace**에서 **`Continue`** 설치 및 재시작
+2. Continue 사이드바의 설정(⚙️)을 열어 `config.yaml`에 사내 엔드포인트 등록:
 
 ```yaml
 name: Company DeepSeek Config
@@ -106,29 +89,32 @@ models:
       - autocomplete
 ```
 
-`apiBase`에 [로컬 LiteLLM 다중 키 로드밸런서](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)(`http://localhost:4000/v1`)를 연결해 두면, IntelliJ 플러그인에서 동시에 발생하는 자동완성 요청과 채팅 요청도 발급받은 여러 개의 사내 API 키로 자동 분산된다.
+> **ProxyAI**를 선호한다면 Marketplace에서 `ProxyAI`를 설치한 뒤 **Settings → Tools → ProxyAI → Providers → Custom OpenAI**에서 동일한 Base URL, API Key, Model ID를 UI로 입력하면 YAML 작성 없이 바로 사용할 수 있다.
 
 ---
 
-## 3. Antigravity CLI (`agy`)를 IntelliJ 플러그인에 연동하기 (Google 공식 모델)
+## 5. Antigravity CLI (`agy`)를 IntelliJ Marketplace 플러그인으로 연동하기
 
-외부 클라우드 모델 사용이 허용된 프로젝트에서 **Antigravity CLI(`agy`)**를 IntelliJ AI Chat 패널에 직접 통합하려면 `agy`에 내장된 **`agy acp`** 서브커맨드를 `acp.json`에 등록한다.
+외부 모델 사용이 허용된 개인·오픈소스 프로젝트에서 **Antigravity CLI(`agy`)**를 IntelliJ와 함께 쓰고 싶을 때의 구성이다.
 
-### 1) CLI 로그인 및 ACP 지원 확인
+1. **Marketplace 플러그인 설치**: **Settings → Plugins → Marketplace**에서 `Antigravity`를 검색해 컴패니언 플러그인(예: `Antigravity CLI Companion`, `Switch2Antigravity` 등)을 설치한다.
+2. **내장 터미널 연동**: IntelliJ 하단 **Terminal** 탭에서 프로젝트 루트 기준으로 `agy`를 실행한다. 플러그인이 열어 둔 로컬 컨텍스트 브리지(MCP)를 통해 현재 편집 중인 파일과 커서 위치 정보를 공유하며 작업할 수 있다.
 
-```bash
-# 설치 및 서브커맨드 확인
-agy acp --help
+---
 
-# 최초 1회 Google 계정 인증
-agy acp --login
-```
+## 6. (참고) JetBrains AI Assistant 유료/번들 환경의 ACP 연동
 
-### 2) `~/.jetbrains/acp.json`에 `antigravity` 등록
+만약 이미 JetBrains AI Assistant(AI Chat)를 사용 중인 환경이라면 별도 서드파티 플러그인 없이 `~/.jetbrains/acp.json` (Windows: `%USERPROFILE%\.jetbrains\acp.json`)에 **ACP(Agent Client Protocol)** 지원 CLI를 직접 등록할 수 있다.
 
 ```json
 {
   "agent_servers": {
+    "opencode-deepseek": {
+      "command": "opencode",
+      "args": ["acp"],
+      "use_idea_mcp": true,
+      "use_custom_mcp": true
+    },
     "antigravity": {
       "command": "agy",
       "args": ["acp", "--stdio"],
@@ -139,12 +125,9 @@ agy acp --login
 }
 ```
 
-* Windows 환경에서 IntelliJ가 PATH의 `agy`를 찾지 못한다면 PowerShell에서 `where.exe agy`로 확인한 절대 경로(예: `C:\\Users\\<계정>\\...\\agy.exe`)를 `"command"`에 직접 기입한다.
-* IntelliJ 재시작 후 AI Chat 에이전트 선택 목록에서 `antigravity`를 고르면 프로젝트 루트의 `.agents/skills/`와 `.gemini/GEMINI.md` 규칙이 그대로 적용된 상태로 IntelliJ 안에서 작업할 수 있다.
-
 ---
 
-## 4. 관련 문서
+## 7. 관련 문서
 
 * [사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)
 * [Claude CLI - 다중 모델(Multi-Model) 및 DeepSeek 연동 가이드 (Windows)](Claude_CLI_DeepSeek_Setup.md)
