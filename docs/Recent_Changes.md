@@ -4,8 +4,9 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
+| 2026-12-08 14:50 | [AI/IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md](AI/IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md) | docs: IntelliJ ACP 기반 AI CLI(Antigravity · 사내 DeepSeek) 연동 가이드 추가 |
+| 2026-12-08 14:50 | [AI/Local_LLM_Multi_Key_Parallel_Execution_Guide.md](AI/Local_LLM_Multi_Key_Parallel_Execution_Guide.md) | docs: IntelliJ ACP 기반 AI CLI(Antigravity · 사내 DeepSeek) 연동 가이드 추가 |
 | 2026-11-25 09:31 | [AI/Claude_CLI_DeepSeek_Setup.md](AI/Claude_CLI_DeepSeek_Setup.md) | docs: 사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드 추가 |
-| 2026-11-25 09:31 | [AI/Local_LLM_Multi_Key_Parallel_Execution_Guide.md](AI/Local_LLM_Multi_Key_Parallel_Execution_Guide.md) | docs: 사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드 추가 |
 | 2026-11-24 10:09 | [AI/Ollama.md](AI/Ollama.md) | docs: 중복·미완성 TIL 문서 통합 정리, 테마별 목차 재정렬 및 윤문·MCP 설정 반영 |
 | 2026-11-24 10:09 | [ComputerScience/FileSystem/대량의 이미지를 파일시스템에 저장할 때.md](ComputerScience/FileSystem/대량의 이미지를 파일시스템에 저장할 때.md) | docs: 중복·미완성 TIL 문서 통합 정리, 테마별 목차 재정렬 및 윤문·MCP 설정 반영 |
 | 2026-11-24 10:09 | [Data/Log_Collectors_Comparison.md](Data/Log_Collectors_Comparison.md) | docs: 중복·미완성 TIL 문서 통합 정리, 테마별 목차 재정렬 및 윤문·MCP 설정 반영 |
@@ -53,4 +54,3 @@
 | 2026-09-28 20:04 | [Infrastructure/Kubernetes/CKA/Killer_sh_Strategy.md](Infrastructure/Kubernetes/CKA/Killer_sh_Strategy.md) | docs: CKA 문법과 실습 절차 수정 |
 | 2026-09-28 20:04 | [Infrastructure/Kubernetes/CKA/Multi_Container_Pods.md](Infrastructure/Kubernetes/CKA/Multi_Container_Pods.md) | docs: CKA 문법과 실습 절차 수정 |
 | 2026-09-28 20:04 | [Infrastructure/Kubernetes/CKA/Network_Policy.md](Infrastructure/Kubernetes/CKA/Network_Policy.md) | docs: CKA 문법과 실습 절차 수정 |
-| 2026-09-28 20:04 | [Infrastructure/Kubernetes/CKA/Resource_Limits.md](Infrastructure/Kubernetes/CKA/Resource_Limits.md) | docs: CKA 문법과 실습 절차 수정 |

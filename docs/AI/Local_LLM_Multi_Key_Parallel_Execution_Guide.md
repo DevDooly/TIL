@@ -210,6 +210,7 @@ function cc-parallel {
 
 ## 5. 관련 문서
 
+* [IntelliJ IDEA 플러그인과 AI CLI(Antigravity · 사내 DeepSeek API) 연동 가이드](IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md)
 * [Claude CLI - 다중 모델(Multi-Model) 및 DeepSeek 연동 가이드 (Windows)](Claude_CLI_DeepSeek_Setup.md)
 * [AI 코딩 에이전트 오케스트레이터: Orca vs Paseo](AI_Coding_Agent_Orchestrators_Orca_Paseo.md)
 * [Windows에서 Obsidian과 Claude Code(DeepSeek API) 연동 가이드](Obsidian_Claude_Code_DeepSeek_Guide.md)
