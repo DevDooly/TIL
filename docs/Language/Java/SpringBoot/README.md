@@ -31,6 +31,7 @@ title: Spring Boot & Cloud Architecture
 
 * **[Spring MVC](Web/SpringMVC.md)**: DispatcherServlet 중심의 동기 요청 처리 흐름
 * **[Spring WebFlux](Web/SpringWebFlux.md)**: Project Reactor 기반 논블로킹 리액티브 웹 스택
+* **[Reactor `publishOn` vs `subscribeOn`](Web/Reactor_PublishOn_vs_SubscribeOn.md)**: `Mono`/`Flux` 스레드 전환 원리, `boundedElastic` 블로킹 I/O 격리 및 실무 주의사항
 * **[Filter vs Interceptor](Web/Filter_vs_Interceptor.md)**: 서블릿 필터와 스프링 인터셉터의 라이프사이클 및 용도 차이
 * **[Servlet vs Servlet Container](Web/Servlet_vs_ServletContainer.md)**: 서블릿 명세와 톰캣 동작 원리
 * **[OAuth2 Implementation](OAuth2_Implementation.md)**: Spring Security 기반 OAuth2 Client 및 리소스 서버

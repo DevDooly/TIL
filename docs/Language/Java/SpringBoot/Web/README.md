@@ -15,6 +15,8 @@ Spring Boot를 활용한 웹 개발은 크게 두 가지 기술 스택으로 나
 * Spring 5.0부터 도입된 리액티브 웹 프레임워크입니다.
 * Non-blocking I/O와 Event Loop 모델을 사용하여 적은 수의 스레드로 대량의 동시 요청을 처리합니다.
 * 높은 성능과 확장성이 필요한 마이크로서비스 게이트웨이나 스트리밍 서비스에 적합합니다.
+* **[Spring WebFlux (Reactive Stack)](SpringWebFlux.md)**: `Mono`/`Flux` 기본 개념과 Annotated·Functional 구현 방식
+* **[Reactor `publishOn` vs `subscribeOn`](Reactor_PublishOn_vs_SubscribeOn.md)**: 구독·방출 신호 방향에 따른 스레드 전환 원리와 블로킹 I/O 격리 패턴
 
 ## 기술 스택 선택 가이드
 
