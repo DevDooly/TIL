@@ -170,6 +170,7 @@
         * [Docker: No space left on device 해결 방법](Infrastructure/Docker/no space left on device.md)
     * **Kubernetes**
         * [☸️ Kubernetes](Infrastructure/Kubernetes/README.md)
+        * [Apache YuniKorn: Kubernetes 배치·빅데이터·AI 리소스 스케줄러](Infrastructure/Kubernetes/Apache_YuniKorn.md)
         * [🎡 Kubernetes Operator 패턴](Infrastructure/Kubernetes/Operator_Pattern.md)
         * **CKA**
             * [Kubernetes CKA 학습 목차](Infrastructure/Kubernetes/CKA/README.md)

@@ -26,6 +26,7 @@ title: Cloud, DevOps & Infrastructure Architecture
 * **[Kubernetes 핵심 개념](Kubernetes/README.md)**:
   * **[CKA (Certified Kubernetes Administrator) 핵심 가이드](Kubernetes/CKA/README.md)**: 클러스터 아키텍처, RBAC 권한 관리, 네트워크 정책
   * **[Operator Pattern](Kubernetes/Operator_Pattern.md)**: CRD와 컨트롤러를 이용한 K8s 자동화 패턴
+  * **[Apache YuniKorn](Kubernetes/Apache_YuniKorn.md)**: 계층적 리소스 큐·Gang Scheduling 기반 K8s 배치/AI 스케줄러 및 Volcano·Kueue 비교
 * **[Docker 컨테이너화 가이드](Docker/README.md)**:
   * **[Docker Image Versioning Strategy](Docker/docker_image_versioning_strategy.md)**: 멀티 환경 배포를 위한 태깅 및 불변성 전략
   * **[Dockerfile 작성 가이드](Docker/dockerfile.md)**: 멀티 스테이지 빌드 및 이미지 크기 최적화
