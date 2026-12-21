@@ -4,8 +4,9 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
+| 2026-12-21 17:41 | [AI/Open_WebUI_Obsidian_Hybrid_Workflow_Guide.md](AI/Open_WebUI_Obsidian_Hybrid_Workflow_Guide.md) | docs: Open WebUI + Obsidian 하이브리드 개인 지식 관리 가이드 추가 |
+| 2026-12-21 17:41 | [AI/Open_WebUI_Obsidian_MCP_Guide.md](AI/Open_WebUI_Obsidian_MCP_Guide.md) | docs: Open WebUI + Obsidian 하이브리드 개인 지식 관리 가이드 추가 |
 | 2026-12-21 16:35 | [AI/Open_WebUI_Internal_Network_Setup.md](AI/Open_WebUI_Internal_Network_Setup.md) | docs: Open WebUI · Obsidian MCP 연동 가이드 및 개인 문서 정리 대안 추가 |
-| 2026-12-21 16:35 | [AI/Open_WebUI_Obsidian_MCP_Guide.md](AI/Open_WebUI_Obsidian_MCP_Guide.md) | docs: Open WebUI · Obsidian MCP 연동 가이드 및 개인 문서 정리 대안 추가 |
 | 2026-12-14 17:31 | [Infrastructure/Kubernetes/Apache_YuniKorn.md](Infrastructure/Kubernetes/Apache_YuniKorn.md) | docs: Apache YuniKorn 개념, K8s 활용 방식 및 스케줄러 비교 추가 |
 | 2026-12-10 15:36 | [Language/Java/SpringBoot/Web/Reactor_PublishOn_vs_SubscribeOn.md](Language/Java/SpringBoot/Web/Reactor_PublishOn_vs_SubscribeOn.md) | docs: Reactor Mono publishOn과 subscribeOn 동작 방식 및 차이점 추가 |
 | 2026-12-08 18:10 | [Infrastructure/Synthetic_Canary_Monitoring.md](Infrastructure/Synthetic_Canary_Monitoring.md) | docs: 모의 카나리(Synthetic Canary) 모니터링 개념과 배포 전략 비교 추가 |
@@ -53,4 +54,3 @@
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/RBAC_Authorization.md](Infrastructure/Kubernetes/CKA/RBAC_Authorization.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Study_Plan_2Weeks.md](Infrastructure/Kubernetes/CKA/Study_Plan_2Weeks.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Troubleshooting_Cluster.md](Infrastructure/Kubernetes/CKA/Troubleshooting_Cluster.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
-| 2026-09-28 20:04 | [Infrastructure/Kubernetes/CKA/ConfigMaps_Secrets.md](Infrastructure/Kubernetes/CKA/ConfigMaps_Secrets.md) | docs: CKA 문법과 실습 절차 수정 |

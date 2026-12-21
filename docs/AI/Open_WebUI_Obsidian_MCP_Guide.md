@@ -142,6 +142,8 @@ curl.exe -s "http://127.0.0.1:8000/obsidian/openapi.json" -H "Authorization: Bea
 
 ### 현실적인 최적 추천: **B안 (하이브리드) + 필요 시 D안**
 
+*(단계별 설치·설정과 실전 프롬프트 템플릿은 [Open WebUI + Obsidian 하이브리드 개인 지식 관리 가이드](Open_WebUI_Obsidian_Hybrid_Workflow_Guide.md) 참고)*
+
 1. **평소 빠른 질문·코드/로그 분석·문서 첨부 Q&A**: 지금 띄워 둔 **Open WebUI**에서 편하게 대화한다.
 2. **개인 노트 작성·요약·Vault 기반 검색**: Obsidian 안에 **`Copilot`**(또는 **`Smart Composer`**) 커뮤니티 플러그인을 설치하고, 설정의 **Custom OpenAI Model**에 사내 Local LLM 주소(`http://<사내-LLM>/v1`)와 API 키를 직접 넣는다.
    * MCP 브리지 없이도 현재 보고 있는 노트를 바로 요약하거나, Vault 전체 노트를 대상으로 질문하고, 대화 결과를 클릭 한 번으로 새 노트로 저장할 수 있다.
