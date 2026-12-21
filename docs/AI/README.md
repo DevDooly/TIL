@@ -47,6 +47,9 @@ Windows 환경에서 DeepSeek API가 연결된 Claude Code를 Obsidian Vault에 
 ### [사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)
 단일 응답 속도가 느린 사내 Local LLM 환경에서 여러 개의 API 키를 발급받아 로컬 LiteLLM Proxy(`least-busy` 라우팅)로 묶고, Claude Code 내장 병렬 서브에이전트(`Task`)나 Orca(Git Worktree 격리), PowerShell 다중 키 함수로 작업을 병렬 처리해 대기 시간을 단축하는 방법입니다.
 
+### [제한된 내부망 환경에서 Open WebUI 설치 및 사내 Local LLM 연동 가이드](Open_WebUI_Internal_Network_Setup.md)
+Docker 없이 Python `venv`와 `pip`만으로 Open WebUI를 설치하고, `OFFLINE_MODE=true`·`HF_HUB_OFFLINE=1`·`ENABLE_OLLAMA_API=false` 설정과 실행 스크립트로 사내 Local LLM(OpenAI 호환 API Key)에 바로 연동하는 가이드입니다.
+
 ### [IntelliJ IDEA Marketplace 무료 플러그인과 AI CLI(사내 DeepSeek · Antigravity) 연동 가이드](IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md)
 JetBrains AI 유료 구독 없이 IntelliJ Marketplace의 무료 플러그인(`Claude Code [Beta]`, `Cline`, `Continue`, `ProxyAI`, `Antigravity` 컴패니언)으로 사내 DeepSeek API와 로컬 AI CLI를 IDE에 통합하는 가이드입니다.
 

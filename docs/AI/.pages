@@ -26,3 +26,4 @@ nav:
   - n8n 워크플로우 자동화: n8n.md
 - Local LLM Runtime:
   - Ollama 설치 및 API 설정: Ollama.md
+  - 내부망 Open WebUI 설치 및 사내 LLM 연동: Open_WebUI_Internal_Network_Setup.md

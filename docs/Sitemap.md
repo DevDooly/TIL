@@ -271,6 +271,7 @@
 * [Ollama](AI/Ollama.md)
 * [OpenClaw](AI/OpenClaw.md)
 * [OpenCode](AI/OpenCode.md)
+* [제한된 내부망 환경에서 Open WebUI 설치 및 사내 Local LLM 연동 가이드 (Python pip)](AI/Open_WebUI_Internal_Network_Setup.md)
 * [Paseo 설치 및 모바일 원격 제어 설정 가이드](AI/Paseo_Setup_and_Usage.md)
 * [Qwen CLI - API Key 재등록 및 설정 가이드](AI/Qwen_CLI_Setup.md)
 * [TurboQuant: 초거대 언어 모델(LLM) 최적화의 혁신](AI/TurboQuant.md)
