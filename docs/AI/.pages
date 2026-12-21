@@ -27,3 +27,4 @@ nav:
 - Local LLM Runtime:
   - Ollama 설치 및 API 설정: Ollama.md
   - 내부망 Open WebUI 설치 및 사내 LLM 연동: Open_WebUI_Internal_Network_Setup.md
+  - Open WebUI · Obsidian MCP 연동 및 대안 비교: Open_WebUI_Obsidian_MCP_Guide.md

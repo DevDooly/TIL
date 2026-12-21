@@ -203,6 +203,7 @@ chmod +x start-openwebui.sh
 
 ## 6. 관련 문서
 
+* [Open WebUI와 Obsidian MCP 연동 가이드 (및 더 나은 개인 문서 정리 대안)](Open_WebUI_Obsidian_MCP_Guide.md)
 * [사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)
 * [Ollama 설치 및 외부 API 설정 가이드](Ollama.md)
 * [오프라인 venv 및 pip 패키지 설치 가이드](../Language/Python/Offline_Venv_Pip_Guide.md)
