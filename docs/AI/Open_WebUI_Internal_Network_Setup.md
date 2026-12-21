@@ -11,11 +11,13 @@ Docker 없이 **Python과 `pip`만 설치된 제한된 내부망 PC(Windows/Linu
 ## 1. 사전 확인 (Python 버전 및 사내 API 통신 테스트)
 
 ### 1) Python 버전 확인
-`pip`로 설치하는 `open-webui` 패키지는 **Python 3.11(권장)** 또는 **Python 3.12**를 지원한다. Python 3.13 이상에서는 일부 의존성 패키지가 소스 빌드를 시도하다 실패할 수 있다.
+`pip`로 설치하는 `open-webui` 패키지는 메타데이터상 **`Requires-Python: >=3.11, <3.13`**(Python 3.11 권장, 3.12 지원)으로 버전이 엄격하게 제한되어 있다. **Python 3.10 이하이거나 3.13 이상이면 `pip install open-webui` 실행 시 `from versions: none` 에러로 즉시 실패한다.**
 
 ```bash
 python --version
-# 또는 Linux/macOS:
+# Windows에서 설치된 여러 Python 버전 목록 확인:
+py -0
+# Linux/macOS:
 python3 --version
 ```
 
@@ -62,11 +64,29 @@ python3 -m pip install --upgrade pip
 pip install open-webui
 ```
 
-> [!TIP]
-> **내부망 설치 중 오류가 날 때**
-> * **사내 SSL 인증서 오류(`SSLCertVerificationError`)**: `pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org open-webui` 옵션을 붙여 설치한다.
-> * **사내 HTTP 프록시 경유 필요**: `pip install --proxy http://<프록시주소>:<포트> open-webui`로 설치한다.
-> * **PyPI가 차단되어 있고 외부 반입만 가능한 경우**: 인터넷이 되는 PC에서 같은 OS·Python 버전으로 `pip download open-webui -d ./wheels`로 wheel 파일을 내려받은 뒤 사내 PC로 복사해 `pip install --no-index --find-links=./wheels open-webui`로 설치한다. 자세한 절차는 [오프라인 venv 및 pip 패키지 설치 가이드](../Language/Python/Offline_Venv_Pip_Guide.md)를 참고한다.
+> [!WARNING]
+> **`No matching distribution found for open-webui (from versions: none)` 에러가 발생했을 때**
+>
+> `pip install open-webui`에서 이 에러가 뜨면 아래 3가지를 순서대로 점검한다. 가장 정확한 원인은 `pip install -v open-webui`로 상세 로그를 출력해 보면 바로 확인할 수 있다.
+>
+> 1. **Python 버전 불일치 (가장 흔한 원인)**: 현재 가상환경의 Python이 `3.10` 이하이거나 `3.13` 이상이면 PyPI에 접속되더라도 호환 배포판이 0개로 필터링된다.
+>    * **해결**: Python **3.11** (또는 3.12)로 가상환경을 다시 생성한다.
+>    ```powershell
+>    # 기존 .venv 삭제 후 Python 3.11로 재생성 (Windows)
+>    deactivate
+>    rmdir /s /q .venv   # PowerShell에서는: Remove-Item -Recurse -Force .venv
+>    py -3.11 -m venv .venv
+>    .\.venv\Scripts\Activate.ps1
+>    python --version    # Python 3.11.x 확인
+>    pip install open-webui
+>    ```
+>    *(PC에 3.11/3.12가 없다면 `conda create -n openwebui python=3.11` 또는 `uv venv --python 3.11`로 생성해도 동일하다.)*
+> 2. **사내 PyPI 미러(`index-url`)에 패키지가 없는 경우**: `pip config list`를 실행해 사내 Nexus/Artifactory 주소가 기본값으로 고정되어 있는지 확인한다.
+>    * **해결**: 공식 PyPI를 직접 지정해 설치한다.
+>    ```bash
+>    pip install -i https://pypi.org/simple --trusted-host pypi.org --trusted-host files.pythonhosted.org open-webui
+>    ```
+> 3. **사내 방화벽이 `pypi.org` 접속이나 SSL 인증서를 차단한 경우**: `-v` 로그에 `SSLCertVerificationError`가 보이면 `--trusted-host`를, 연결 타임아웃(`ConnectionError`)이 보이면 `--proxy http://<프록시주소>:<포트>`를 추가한다. PyPI 자체가 완전히 막혀 있다면 인터넷이 되는 PC에서 동일 OS·Python 3.11로 `pip download open-webui -d ./wheels`를 받아 사내 PC에서 `pip install --no-index --find-links=./wheels open-webui`로 설치한다. ([오프라인 venv 및 pip 패키지 설치 가이드](../Language/Python/Offline_Venv_Pip_Guide.md) 참고)
 
 ---
 
@@ -166,6 +186,7 @@ chmod +x start-openwebui.sh
 
 | 증상 | 원인 | 해결 방법 |
 | :--- | :--- | :--- |
+| `Could not find a version that satisfies the requirement open-webui (from versions: none)` / `No matching distribution found` | ① Python 버전이 `3.10` 이하 또는 `3.13` 이상(`Requires-Python: >=3.11, <3.13` 불일치)<br/>② `pip config list`에 사내 미러가 고정되어 `open-webui` 미검색<br/>③ `pypi.org` SSL/방화벽 차단 | `pip install -v open-webui`로 원인 확인 후 ① Python **3.11/3.12**로 `.venv` 재생성, ② `-i https://pypi.org/simple --trusted-host pypi.org --trusted-host files.pythonhosted.org` 지정, ③ PyPI 차단 시 wheel 오프라인 반입 |
 | `open-webui serve` 실행 후 몇 분 동안 멈춰 있거나 `ConnectionError: huggingface.co` 발생 | 기본 설정이 문서 검색(RAG)용 로컬 임베딩 모델(`sentence-transformers`)을 HuggingFace에서 자동 다운로드하려 시도함 | 실행 스크립트에 `OFFLINE_MODE=true`와 `HF_HUB_OFFLINE=1`을 모두 추가 |
 | 채팅 화면 모델 목록이 비어 있거나 `404 Not Found` 발생 | 사내 LLM 서버 주소 끝에 `/v1`이 빠졌거나 중복 입력됨 | `curl http://<주소>/v1/models`로 응답하는 정확한 경로를 확인해 `OPENAI_API_BASE_URL`에 반영 |
 | PDF/문서 첨부(RAG) 시 임베딩 생성 실패 | 오프라인 모드에서 로컬 임베딩 모델 파일이 없음 | **관리자 패널 → 설정 → 문서(Documents)**에서 임베딩 엔진을 `OpenAI`로 바꾸고 사내 서버의 임베딩 엔드포인트·모델을 지정하거나, 단순 첨부 시 프롬프트에 텍스트를 직접 붙여넣어 사용 |

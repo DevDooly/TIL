@@ -4,7 +4,7 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
-| 2026-12-21 09:57 | [AI/Open_WebUI_Internal_Network_Setup.md](AI/Open_WebUI_Internal_Network_Setup.md) | docs: 제한된 내부망 Open WebUI 설치 및 사내 Local LLM 연동 가이드 추가 |
+| 2026-12-21 10:05 | [AI/Open_WebUI_Internal_Network_Setup.md](AI/Open_WebUI_Internal_Network_Setup.md) | docs: Open WebUI pip 설치 시 No matching distribution 오류 해결 방법 보완 |
 | 2026-12-14 17:31 | [Infrastructure/Kubernetes/Apache_YuniKorn.md](Infrastructure/Kubernetes/Apache_YuniKorn.md) | docs: Apache YuniKorn 개념, K8s 활용 방식 및 스케줄러 비교 추가 |
 | 2026-12-10 15:36 | [Language/Java/SpringBoot/Web/Reactor_PublishOn_vs_SubscribeOn.md](Language/Java/SpringBoot/Web/Reactor_PublishOn_vs_SubscribeOn.md) | docs: Reactor Mono publishOn과 subscribeOn 동작 방식 및 차이점 추가 |
 | 2026-12-08 18:10 | [Infrastructure/Synthetic_Canary_Monitoring.md](Infrastructure/Synthetic_Canary_Monitoring.md) | docs: 모의 카나리(Synthetic Canary) 모니터링 개념과 배포 전략 비교 추가 |
