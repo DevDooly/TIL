@@ -4,6 +4,7 @@ nav:
 - Design & Concurrency:
   - SQL Naming Convention: SQL_Naming_Convention.md
   - Locking Strategy (비관적 락 vs 낙관적 락): Locking_Strategy.md
+  - MySQL 네임드 락 (Named Lock): MySQL_Named_Lock.md
   - JDBI FetchSize & Virtual Threads: JDBI_FetchSize_and_VirtualThreads.md
 - RDBMS & NoSQL:
   - Oracle JSON 컬럼 가이드: Oracle_JSON_Column_Guide.md

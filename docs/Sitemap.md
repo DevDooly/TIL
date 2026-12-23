@@ -247,6 +247,7 @@
         * [JDBI FetchSize: 드라이버 힌트와 결과 보관량 구분](Data/Database/JDBI_FetchSize_and_VirtualThreads.md)
         * [비관적 락(Pessimistic Lock) vs 낙관적 락(Optimistic Lock) & 실무 동시성 제어 전략](Data/Database/Locking_Strategy.md)
         * [MongoDB](Data/Database/MongoDB.md)
+        * [MySQL 네임드 락 (Named Lock) 동작 원리와 실무 주의사항](Data/Database/MySQL_Named_Lock.md)
         * [Oracle JSON 컬럼 저장 및 활용 가이드](Data/Database/Oracle_JSON_Column_Guide.md)
         * [Oracle LOB Segment 및 ORA-01692 에러 조치](Data/Database/Oracle_LOB_Segment.md)
         * [⚡ Redis (Remote Dictionary Server)](Data/Database/Redis.md)
