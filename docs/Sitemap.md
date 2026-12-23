@@ -144,6 +144,7 @@
         * [AMQP (Advanced Message Queuing Protocol)](Infrastructure/MessageBroker/AMQP.md)
         * [NATS (Neural Autonomic Transport System)](Infrastructure/MessageBroker/NATS.md)
         * [RabbitMQ vs Kafka](Infrastructure/MessageBroker/RabbitMQ 그리고 Kafka.md)
+        * [RabbitMQ Fanout Exchange, Kafka 대비 장단점, 그리고 메시지 유실 방지](Infrastructure/MessageBroker/RabbitMQ_Fanout_and_Message_Loss.md)
         * **Kafka**
             * [Apache Kafka](Infrastructure/MessageBroker/Kafka/README.md)
             * [Kafka: abortOnNewBatch와 파티셔너 중복 호출](Infrastructure/MessageBroker/Kafka/AbortOnNewBatch_Issue.md)

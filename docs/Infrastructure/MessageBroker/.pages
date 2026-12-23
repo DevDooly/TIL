@@ -5,3 +5,4 @@ nav:
 - NATS: NATS.md
 - AMQP: AMQP.md
 - RabbitMQ vs Kafka: RabbitMQ 그리고 Kafka.md
+- RabbitMQ Fanout · 장단점 · 메시지 유실 방지: RabbitMQ_Fanout_and_Message_Loss.md

@@ -4,6 +4,7 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
+| 2026-12-23 10:27 | [Infrastructure/MessageBroker/RabbitMQ_Fanout_and_Message_Loss.md](Infrastructure/MessageBroker/RabbitMQ_Fanout_and_Message_Loss.md) | docs: RabbitMQ Fanout · Kafka 대비 장단점 · 메시지 유실 방지 문서 추가 |
 | 2026-12-23 10:10 | [Data/Database/MySQL_Named_Lock.md](Data/Database/MySQL_Named_Lock.md) | docs: MySQL 네임드 락(Named Lock) 개념·활용 사례·실무 주의사항 문서 추가 |
 | 2026-12-21 17:41 | [AI/Open_WebUI_Obsidian_Hybrid_Workflow_Guide.md](AI/Open_WebUI_Obsidian_Hybrid_Workflow_Guide.md) | docs: Open WebUI + Obsidian 하이브리드 개인 지식 관리 가이드 추가 |
 | 2026-12-21 17:41 | [AI/Open_WebUI_Obsidian_MCP_Guide.md](AI/Open_WebUI_Obsidian_MCP_Guide.md) | docs: Open WebUI + Obsidian 하이브리드 개인 지식 관리 가이드 추가 |
@@ -53,4 +54,3 @@
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/ETCD_Backup_Restore.md](Infrastructure/Kubernetes/CKA/ETCD_Backup_Restore.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Kubeadm_Install_Upgrade.md](Infrastructure/Kubernetes/CKA/Kubeadm_Install_Upgrade.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/RBAC_Authorization.md](Infrastructure/Kubernetes/CKA/RBAC_Authorization.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
-| 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Study_Plan_2Weeks.md](Infrastructure/Kubernetes/CKA/Study_Plan_2Weeks.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
