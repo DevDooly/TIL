@@ -4,6 +4,7 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
+| 2026-12-24 10:11 | [AI/Multi_Agent_Orchestrator_Architecture.md](AI/Multi_Agent_Orchestrator_Architecture.md) | docs: 멀티에이전트 오케스트레이터 아키텍처 및 역할별 모델 등급 전략 문서 추가 |
 | 2026-12-24 09:56 | [Infrastructure/Hadoop/HDFS_Balancer.md](Infrastructure/Hadoop/HDFS_Balancer.md) | docs: Hadoop HDFS Balancer 개념·실행·중단 방법 및 운영 리스크 문서 추가 |
 | 2026-12-23 10:27 | [Infrastructure/MessageBroker/RabbitMQ_Fanout_and_Message_Loss.md](Infrastructure/MessageBroker/RabbitMQ_Fanout_and_Message_Loss.md) | docs: RabbitMQ Fanout · Kafka 대비 장단점 · 메시지 유실 방지 문서 추가 |
 | 2026-12-23 10:10 | [Data/Database/MySQL_Named_Lock.md](Data/Database/MySQL_Named_Lock.md) | docs: MySQL 네임드 락(Named Lock) 개념·활용 사례·실무 주의사항 문서 추가 |
@@ -53,4 +54,3 @@
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/CKA_Exam_Tips.md](Infrastructure/Kubernetes/CKA/CKA_Exam_Tips.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Cluster_Architecture.md](Infrastructure/Kubernetes/CKA/Cluster_Architecture.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
 | 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/ETCD_Backup_Restore.md](Infrastructure/Kubernetes/CKA/ETCD_Backup_Restore.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
-| 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/Kubeadm_Install_Upgrade.md](Infrastructure/Kubernetes/CKA/Kubeadm_Install_Upgrade.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
