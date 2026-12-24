@@ -263,6 +263,7 @@
 * [AI 코딩 에이전트 오케스트레이터: Orca vs Paseo](AI/AI_Coding_Agent_Orchestrators_Orca_Paseo.md)
 * [Antigravity CLI - 자동 승인(Auto-Approve) 및 권한 설정 가이드](AI/Antigravity_CLI_Configuration.md)
 * [Antigravity CLI (`agy`) 스킬 설치, 설정 및 활용 가이드](AI/Antigravity_CLI_Skills_Guide.md)
+* [프로젝트 자율 재귀 개선 멀티에이전트 마스터 프롬프트와 필수 단서 조항](AI/Autonomous_Recursive_Multi_Agent_Prompt.md)
 * [Claude CLI - 다중 모델(Multi-Model) 및 DeepSeek 연동 가이드 (Windows)](AI/Claude_CLI_DeepSeek_Setup.md)
 * [Gemini 4 Argon 추론 단계(Low · Medium · High) 성능 및 비용 비교](AI/Gemini_4_Argon_Reasoning_Levels.md)
 * [Gemini CLI](AI/Gemini_CLI.md)

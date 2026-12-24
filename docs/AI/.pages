@@ -18,6 +18,7 @@ nav:
   - OpenClaw: OpenClaw.md
 - Orchestration, MCP & Automation:
   - 멀티에이전트 오케스트레이터 아키텍처 & 모델 등급 전략: Multi_Agent_Orchestrator_Architecture.md
+  - 자율 재귀 개선 멀티에이전트 마스터 프롬프트: Autonomous_Recursive_Multi_Agent_Prompt.md
   - 사내 Local LLM 다중 키 병렬 실행 가이드: Local_LLM_Multi_Key_Parallel_Execution_Guide.md
   - IntelliJ 무료 플러그인 · 사내 LLM 연동: IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md
   - 상황별 MCP 선택과 빠른 연결: MCP_Selection_Guide.md

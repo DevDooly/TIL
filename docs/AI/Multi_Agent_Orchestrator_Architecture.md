@@ -92,6 +92,7 @@ flowchart TB
 
 ## 5. 관련 문서
 
+* [프로젝트 자율 재귀 개선 멀티에이전트 마스터 프롬프트와 필수 단서 조항](Autonomous_Recursive_Multi_Agent_Prompt.md)
 * [사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)
 * [에이전트 오케스트레이터 (Orca & Paseo)](AI_Coding_Agent_Orchestrators_Orca_Paseo.md)
 * [상황별 MCP 선택과 빠른 연결](MCP_Selection_Guide.md)
