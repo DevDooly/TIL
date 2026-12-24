@@ -198,6 +198,7 @@
             * [2.1 워크로드 (Pod, Deployment, DaemonSet 등)](Infrastructure/Kubernetes/CKA/Workloads.md)
     * **Hadoop**
         * [Hadoop (Apache Hadoop)](Infrastructure/Hadoop/README.md)
+        * [Hadoop HDFS Balancer 개념, 실행·중단 방법 및 운영 리스크](Infrastructure/Hadoop/HDFS_Balancer.md)
         * [Hadoop NameNode High Availability (HA)](Infrastructure/Hadoop/NameNode_HA.md)
         * [Hadoop/Tez: 특정 노드 네트워크 RX Error로 인한 작업 지연 이슈](Infrastructure/Hadoop/Tez_Job_Slowness_Network_RX.md)
     * **OracleCloud**
