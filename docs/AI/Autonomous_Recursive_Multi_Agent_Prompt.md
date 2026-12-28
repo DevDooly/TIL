@@ -155,6 +155,7 @@ echo "STOP_AGENT 감지: 자율 개선 루프를 안전하게 종료합니다."
 
 ## 5. 관련 문서
 
+* [코인 자동매매 전략 자율 개선: Gemini → Codex 무한 루프 마스터 프롬프트](Crypto_Trading_Gemini_Codex_Recursive_Prompt.md)
 * [멀티에이전트 오케스트레이터 아키텍처와 역할별 모델 등급 전략](Multi_Agent_Orchestrator_Architecture.md)
 * [에이전트 오케스트레이터 (Orca & Paseo)](AI_Coding_Agent_Orchestrators_Orca_Paseo.md)
 * [사내 Local LLM 다중 API 키 로드밸런싱 및 에이전트 병렬 실행 가이드](Local_LLM_Multi_Key_Parallel_Execution_Guide.md)

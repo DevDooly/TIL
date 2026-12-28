@@ -265,6 +265,7 @@
 * [Antigravity CLI (`agy`) 스킬 설치, 설정 및 활용 가이드](AI/Antigravity_CLI_Skills_Guide.md)
 * [프로젝트 자율 재귀 개선 멀티에이전트 마스터 프롬프트와 필수 단서 조항](AI/Autonomous_Recursive_Multi_Agent_Prompt.md)
 * [Claude CLI - 다중 모델(Multi-Model) 및 DeepSeek 연동 가이드 (Windows)](AI/Claude_CLI_DeepSeek_Setup.md)
+* [코인 자동매매 전략 자율 개선: Gemini → Codex 무한 루프 마스터 프롬프트](AI/Crypto_Trading_Gemini_Codex_Recursive_Prompt.md)
 * [Gemini 4 Argon 추론 단계(Low · Medium · High) 성능 및 비용 비교](AI/Gemini_4_Argon_Reasoning_Levels.md)
 * [Gemini CLI](AI/Gemini_CLI.md)
 * [IntelliJ IDEA Marketplace 무료 플러그인과 AI CLI(사내 DeepSeek · Antigravity) 연동 가이드](AI/IntelliJ_ACP_and_Internal_LLM_Integration_Guide.md)
