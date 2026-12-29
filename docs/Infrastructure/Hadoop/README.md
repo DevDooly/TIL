@@ -1,5 +1,7 @@
 # Hadoop (Apache Hadoop)
 
+[실무](../../Resume.md)에서 Hadoop 클러스터를 이관하고 HDFS를 운영한 곳은 외부 인터넷과 분리된 폐쇄망(Air Gap)이었습니다. 패키지도 이 환경에서 직접 빌드해 배포했습니다. 노드별 사용률이 달라질 때의 대응 방법은 [HDFS Balancer](HDFS_Balancer.md)에 정리했습니다.
+
 **Apache Hadoop**은 대량의 데이터를 분산 환경에서 저장하고 처리할 수 있는 오픈 소스 프레임워크입니다. Google의 GFS(Google File System)와 MapReduce 논문에서 영감을 받아 개발되었습니다.
 
 ## 1. 핵심 구성 요소

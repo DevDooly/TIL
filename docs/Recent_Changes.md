@@ -4,6 +4,7 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
+| 2026-12-29 09:47 | [Resume.md](Resume.md) | docs: Hadoop과 Kubernetes 실무의 폐쇄망 환경 명시 |
 | 2026-12-29 07:52 | [AI/Autonomous_Recursive_Multi_Agent_Prompt.md](AI/Autonomous_Recursive_Multi_Agent_Prompt.md) | docs: 코인 자동매매 Gemini → Codex 무한 최적화 마스터 프롬프트 추가 |
 | 2026-12-29 07:52 | [AI/Crypto_Trading_Gemini_Codex_Recursive_Prompt.md](AI/Crypto_Trading_Gemini_Codex_Recursive_Prompt.md) | docs: 코인 자동매매 Gemini → Codex 무한 최적화 마스터 프롬프트 추가 |
 | 2026-12-24 13:21 | [AI/Multi_Agent_Orchestrator_Architecture.md](AI/Multi_Agent_Orchestrator_Architecture.md) | docs: 자율 재귀 개선 멀티에이전트 마스터 프롬프트 및 필수 단서 조항 추가 |
@@ -53,4 +54,3 @@
 | 2026-10-08 09:24 | [AI/AI_Agent_Developer_Role_and_Engineering.md](AI/AI_Agent_Developer_Role_and_Engineering.md) | docs: 마크다운 렌더링 깨짐 방지를 위해 LaTeX 화살표 문법을 유니코드 화살표로 수정 |
 | 2026-10-08 09:24 | [AI/MCP_Server_Development_Guide.md](AI/MCP_Server_Development_Guide.md) | docs: 마크다운 렌더링 깨짐 방지를 위해 LaTeX 화살표 문법을 유니코드 화살표로 수정 |
 | 2026-10-08 09:24 | [Infrastructure/MinIO/MinIO_and_Goroutine.md](Infrastructure/MinIO/MinIO_and_Goroutine.md) | docs: 마크다운 렌더링 깨짐 방지를 위해 LaTeX 화살표 문법을 유니코드 화살표로 수정 |
-| 2026-09-28 20:10 | [Infrastructure/Kubernetes/CKA/CKA_Exam_Tips.md](Infrastructure/Kubernetes/CKA/CKA_Exam_Tips.md) | docs: CKA 개편에 따른 etcd 학습 범위 수정 |
