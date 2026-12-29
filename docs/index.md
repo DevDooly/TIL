@@ -4,7 +4,7 @@ title: My TIL Wiki
 
 # My TIL · Backend Engineering Wiki
 
-Java·Spring Boot 백엔드 개발과 데이터 플랫폼 운영 과정에서 배운 내용을 기록한다. 실무에서 Hadoop과 Kubernetes를 다룬 환경은 모두 외부 인터넷과 분리된 **폐쇄망(Air Gap)**이었다. 개인 실험과 학습 자료는 각 문서에 실행 조건과 검증 범위를 따로 적었다.
+Java·Spring Boot 백엔드 개발과 데이터 플랫폼 운영 과정에서 배운 내용을 기록한다. 실무에서 Hadoop과 Kubernetes를 다룬 환경은 모두 외부 인터넷과 분리된 폐쇄망(Air Gap)이었다. 개인 실험과 학습 자료는 각 문서에 실행 조건과 검증 범위를 따로 적었다.
 
 ## 주요 기록
 

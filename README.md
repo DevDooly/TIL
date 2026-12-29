@@ -1,6 +1,6 @@
 # TIL · Today I Learned
 
-Java 백엔드 개발과 데이터 플랫폼 운영 과정에서 배운 내용을 기록합니다. 실무에서 Hadoop 클러스터 이관부터 Kubernetes 서비스 배포까지 모두 외부 인터넷과 분리된 **폐쇄망(Air Gap)**에서 진행했습니다. [공개 경력 요약](docs/Resume.md)에서 맡은 업무를 확인할 수 있습니다.
+Java 백엔드 개발과 데이터 플랫폼 운영 과정에서 배운 내용을 기록합니다. 실무에서 Hadoop 클러스터 이관부터 Kubernetes 서비스 배포까지 모두 외부 인터넷과 분리된 폐쇄망(Air Gap)에서 진행했습니다. [공개 경력 요약](docs/Resume.md)에서 맡은 업무를 확인할 수 있습니다.
 
 [위키에서 읽기](https://devdooly.github.io/TIL/) · [전체 문서](docs/Sitemap.md) · [최근 업데이트](docs/Recent_Changes.md) · [트러블슈팅](docs/Troubleshooting/README.md)
 

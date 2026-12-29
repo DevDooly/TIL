@@ -12,7 +12,7 @@ title: Backend Engineer - Career Profile
 
 ### 폐쇄망에서의 Hadoop 이관과 Kubernetes 운영
 
-Hadoop과 Kubernetes 관련 업무는 모두 외부 인터넷과 분리된 **폐쇄망(Air Gap)**에서 진행했다.
+Hadoop과 Kubernetes 관련 업무는 모두 외부 인터넷과 분리된 폐쇄망(Air Gap)에서 진행했다.
 
 - **Hadoop** 2.x에서 3.x로 전환할 때 Docker에서 Apache Bigtop으로 패키지를 빌드하고 Ansible로 배포했다. HDFS 노드별 저장 공간 사용률을 확인하고 데이터가 쏠리면 재분배했다.
 - Hadoop·HDFS 기반 환경을 **Kubernetes**와 MinIO로 전환하는 작업에 참여했다. Spring Boot 서비스의 Helm 차트를 작성하고 Jenkins로 빌드를 자동화했다. Argo CD가 Git의 배포 설정을 클러스터에 반영하도록 구성하고 Harbor에서 이미지 취약점을 점검했다.

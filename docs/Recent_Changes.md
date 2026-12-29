@@ -4,7 +4,7 @@
 
 | 수정 날짜 | 문서 경로 | 커밋 메시지 |
 | :--- | :--- | :--- |
-| 2026-12-29 09:47 | [Resume.md](Resume.md) | docs: Hadoop과 Kubernetes 실무의 폐쇄망 환경 명시 |
+| 2026-12-29 09:56 | [Resume.md](Resume.md) | docs: GitHub에서 폐쇄망 설명의 강조 기호가 보이는 문제 수정 |
 | 2026-12-29 07:52 | [AI/Autonomous_Recursive_Multi_Agent_Prompt.md](AI/Autonomous_Recursive_Multi_Agent_Prompt.md) | docs: 코인 자동매매 Gemini → Codex 무한 최적화 마스터 프롬프트 추가 |
 | 2026-12-29 07:52 | [AI/Crypto_Trading_Gemini_Codex_Recursive_Prompt.md](AI/Crypto_Trading_Gemini_Codex_Recursive_Prompt.md) | docs: 코인 자동매매 Gemini → Codex 무한 최적화 마스터 프롬프트 추가 |
 | 2026-12-24 13:21 | [AI/Multi_Agent_Orchestrator_Architecture.md](AI/Multi_Agent_Orchestrator_Architecture.md) | docs: 자율 재귀 개선 멀티에이전트 마스터 프롬프트 및 필수 단서 조항 추가 |

@@ -4,7 +4,7 @@ title: Cloud, DevOps & Infrastructure Architecture
 
 # 🏗️ Infrastructure & Cloud Native
 
-[Hadoop](Hadoop/README.md) 클러스터 이관과 [Kubernetes](Kubernetes/README.md) 전환·운영은 모두 외부 인터넷과 분리된 **폐쇄망(Air Gap)**에서 진행했습니다. [공개 경력 요약](../Resume.md)에 직접 맡은 업무를 정리했습니다.
+[Hadoop](Hadoop/README.md) 클러스터 이관과 [Kubernetes](Kubernetes/README.md) 전환·운영은 모두 외부 인터넷과 분리된 폐쇄망(Air Gap)에서 진행했습니다. [공개 경력 요약](../Resume.md)에 직접 맡은 업무를 정리했습니다.
 
 이 문서 모음에는 실무 기록 외에도 CKA 학습 자료, 공개 예제, 개인 실험이 포함되어 있습니다.
 
